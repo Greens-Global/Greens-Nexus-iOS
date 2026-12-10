@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nexus Tickets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2d6b3f}a:hover{color:#235632}
+input::placeholder{color:#8e8e93}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{th.bg}}; color: {{th.ink}}; font-family: Inter, -apple-system, system-ui, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <div style="height: 54px; flex-shrink: 0"></div>
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 20px 6px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -1px; line-height: 1.05">Tickets</h1>
+      <span style="font-size: 14px; color: {{th.faint}}">3 need a reply · 1 SLA at risk</span>
+    </div>
+    <a href="More.dc.html" aria-label="Profile" style="width: 44px; height: 44px; border-radius: 22px; background: {{brand}}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; text-decoration: none">SS</a>
+  </div>
+  <div style="margin: 10px 20px 0; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; border-radius: 21px; background: {{th.card2}}">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{th.faint}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+    <label for="q" style="position: absolute; left: -9999px">Search tickets</label>
+    <input id="q" type="search" placeholder="Search tickets" style="flex: 1; border: none; outline: none; background: transparent; font-size: 16px; font-family: inherit; color: {{th.ink}}">
+  </div>
+  <div style="display: flex; gap: 6px; padding: 10px 20px 0; overflow: hidden">
+    <span style="height: 34px; padding: 0 14px; border-radius: 17px; background: {{th.sel}}; color: {{th.selInk}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; white-space: nowrap">Needs reply 3</span>
+    <span style="height: 34px; padding: 0 14px; border-radius: 17px; background: {{th.card2}}; font-size: 13px; font-weight: 500; display: flex; align-items: center; white-space: nowrap">Mine 5</span>
+    <span style="height: 34px; padding: 0 14px; border-radius: 17px; background: {{th.card2}}; font-size: 13px; font-weight: 500; display: flex; align-items: center; white-space: nowrap">Unassigned 2</span>
+    <span style="height: 34px; padding: 0 14px; border-radius: 17px; background: {{th.card2}}; font-size: 13px; font-weight: 500; display: flex; align-items: center; white-space: nowrap">All open</span>
+  </div>
+
+  <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 16px 20px 120px">
+    <sc-for list="{{tickets}}" as="t" hint-placeholder-count="5">
+      <a href="#ticket" style="border-radius: 18px; background: {{th.card}}; padding: 14px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: {{th.ink}}">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 10px; background: {{t.typeBg}}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; letter-spacing: 0.3px; flex-shrink: 0">{{t.type}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.title}}</span><span style="font-size: 13px; color: {{th.dim}}">#{{t.num}} · {{t.who}} · {{t.status}}</span></span>
+          <span style="width: 10px; height: 10px; border-radius: 5px; background: {{t.prioColor}}; flex-shrink: 0" aria-label="{{t.prio}}"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div style="flex: 1; height: 5px; border-radius: 3px; background: {{th.line}}; overflow: hidden"><div style="height: 5px; border-radius: 3px; width: {{t.pct}}; background: {{t.slaColor}}"></div></div>
+          <span style="font-size: 12px; font-weight: 600; color: {{t.slaColor}}; white-space: nowrap">{{t.sla}}</span>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; align-items: center; gap: 10px">
+    <nav aria-label="Main" style="flex: 1; height: 66px; border-radius: 33px; background: {{th.glass}}; backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); box-shadow: {{th.glassShadow}}; border-width: 1px; border-style: solid; border-color: {{th.glassLine}}; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px; box-sizing: border-box">
+      <a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: {{th.dim}}; font-size: 10px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+      <a href="Workday.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: {{th.dim}}; font-size: 10px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Workday</a>
+      <a href="Tasks.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: {{th.dim}}; font-size: 10px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Tasks</a>
+      <a href="Tickets.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 27px; background: {{tint}}; text-decoration: none; color: {{brand}}; font-size: 10px; font-weight: 600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 1 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/></svg>Tickets</a>
+      <a href="More.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: {{th.dim}}; font-size: 10px; font-weight: 500"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>More</a>
+    </nav>
+    <button type="button" aria-label="New ticket" style="width: 66px; height: 66px; border-radius: 33px; border: none; background: {{brand}}; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: {{th.fabShadow}}; flex-shrink: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"brand": {"editor": "color", "default": "#2d6b3f", "options": ["#2d6b3f", "#007aff"]}, "theme": {"editor": "enum", "default": "light", "options": ["light", "dark"]}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals() {
+const THEMES = {"light": {"bg": "#ffffff", "card": "#f5f5f7", "card2": "#f2f2f7", "ink": "#1c1c1e", "ink2": "#3a3a3c", "dim": "#6e6e73", "faint": "#8e8e93", "chev": "#c7c7cc", "line": "#e5e5ea", "sel": "#1c1c1e", "selInk": "#ffffff", "blueBg": "#e8f0fe", "redBg": "#fdeaea", "orangeBg": "#fff3e0", "greenBg": "#e9f6ee", "blueInk": "#2f6fe4", "redInk": "#c62828", "orangeInk": "#c25e00", "greenInk": "#1f8a4c", "greenInk2": "#3a6b48", "sysRed": "#ff3b30", "sysOrange": "#ff9500", "sysGreen": "#34c759", "sysGray4": "#d1d1d6", "ringTrack": "#e9f6ee", "glass": "rgba(255,255,255,.74)", "glassLine": "rgba(255,255,255,.6)", "glassShadow": "0 10px 30px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.9)", "tileShadow": "0 6px 16px rgba(0,0,0,.12)", "tileShadow2": "0 6px 16px rgba(0,0,0,.14)", "heroShadow": "0 14px 34px rgba(45,107,63,.28)", "heroShadow2": "0 14px 34px rgba(45,107,63,.26)", "ringShadow": "0 18px 40px rgba(45,107,63,.18)", "fabShadow": "0 10px 30px rgba(45,107,63,.4)", "knobShadow": "0 6px 16px rgba(0,0,0,.2)", "ringInner": "#ffffff", "brandBright": "#2d6b3f"}, "dark": {"bg": "#000000", "card": "#1c1c1e", "card2": "#2c2c2e", "ink": "#f5f5f7", "ink2": "#d1d1d6", "dim": "#a1a1a6", "faint": "#8e8e93", "chev": "#48484a", "line": "#3a3a3c", "sel": "#f5f5f7", "selInk": "#1c1c1e", "blueBg": "#15233f", "redBg": "#3b1719", "orangeBg": "#3a2810", "greenBg": "#12301d", "blueInk": "#6aa6ff", "redInk": "#ff6b6b", "orangeInk": "#ffb86b", "greenInk": "#4ade80", "greenInk2": "#86efac", "sysRed": "#ff453a", "sysOrange": "#ff9f0a", "sysGreen": "#30d158", "sysGray4": "#48484a", "ringTrack": "#1f3a28", "glass": "rgba(28,28,30,.72)", "glassLine": "rgba(255,255,255,.12)", "glassShadow": "0 10px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1)", "tileShadow": "0 6px 16px rgba(0,0,0,.5)", "tileShadow2": "0 6px 16px rgba(0,0,0,.5)", "heroShadow": "0 14px 34px rgba(0,0,0,.6)", "heroShadow2": "0 14px 34px rgba(0,0,0,.6)", "ringShadow": "0 18px 40px rgba(0,0,0,.5)", "fabShadow": "0 10px 30px rgba(0,0,0,.6)", "knobShadow": "0 6px 16px rgba(0,0,0,.6)", "ringInner": "#000000", "brandBright": "#3f9a5a"}};
+const theme = this.props.theme ?? 'light';
+const th = THEMES[theme] ?? THEMES.light;
+const brand = theme === 'dark' ? (this.props.brand === '#2d6b3f' || !this.props.brand ? th.brandBright : this.props.brand) : (this.props.brand ?? '#2d6b3f');
+const P = { Urgent: th.sysRed, High: th.sysOrange, Medium: th.faint };
+const T = { INC: '#e8930c', BUG: '#e5484d', FEA: th.greenInk, ACC: '#0f9d8a' };
+const mk = (num, type, title, status, who, prio, pct, sla, slaColor) => ({ num, type, typeBg: T[type], title, status, who, prio, prioColor: P[prio], pct, sla, slaColor });
+return { th,
+  brand,
+  tint: theme === 'dark' ? 'rgba(63,154,90,.22)' : 'rgba(45,107,63,.12)',
+  tickets: [
+    mk('1842', 'INC', 'Punch clock not loading on field iPads', 'In progress', 'You', 'Urgent', '88%', 'Breach in 1h 10m', th.sysRed),
+    mk('1839', 'ACC', 'Grant Credentials vault access – new hire', 'New', 'Unassigned', 'High', '45%', '5h 20m left', th.orangeInk),
+    mk('1836', 'BUG', 'Asana sync duplicates subtasks on reopen', 'Waiting for user', 'You', 'High', '30%', 'Paused', th.faint),
+    mk('1831', 'FEA', 'Export shift planner to PDF', 'New', 'Unassigned', 'Medium', '20%', '2d left', th.greenInk),
+    mk('1827', 'INC', 'Paystub PDF shows wrong pay period', 'In progress', 'Visesh D.', 'Medium', '35%', '1d 6h left', th.greenInk)
+  ]
+};
+}
+}
+</script>
+</body>
+</html>
