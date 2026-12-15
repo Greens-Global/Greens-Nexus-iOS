@@ -16,3 +16,4 @@ build/
 
 # Per-Mac signing overrides (see Config/Local.xcconfig.example)
 Config/Local.xcconfig
+Config/Local.xcconfig.off
