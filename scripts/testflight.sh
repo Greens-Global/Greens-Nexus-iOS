@@ -12,7 +12,7 @@ set -euo pipefail
 KEY_ID="${ASC_KEY_ID:-258388F2LP}"
 ISSUER_ID="${ASC_ISSUER_ID:-5fea565c-029d-42bd-ac9b-3f287f2b5456}"
 KEY_PATH="${ASC_KEY_PATH:-$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8}"
-TEAM_ID="7Y84XUQ468"
+TEAM_ID="MGJ8LV72F5"
 BUNDLE_ID="com.greensglobal.nexus"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -27,16 +27,19 @@ AUTH=(-allowProvisioningUpdates
       -authenticationKeyIssuerID "$ISSUER_ID")
 
 rm -rf "$BUILD_DIR"
+# Archived unsigned: a signed archive needs a development profile, which
+# Apple only issues once a device is registered. The export below signs it
+# with the Apple Distribution certificate and an App Store profile instead.
 echo "==> Archiving build $BUILD_NUMBER"
 xcodebuild archive \
   -project "$ROOT/NexusiOS.xcodeproj" -scheme NexusiOS -configuration Release \
   -destination "generic/platform=iOS" \
   -archivePath "$BUILD_DIR/Nexus.xcarchive" \
   DEVELOPMENT_TEAM="$TEAM_ID" PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
-  CURRENT_PROJECT_VERSION="$BUILD_NUMBER" CODE_SIGN_STYLE=Automatic \
-  "${AUTH[@]}"
+  CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+  CODE_SIGNING_ALLOWED=NO
 
-echo "==> Uploading to App Store Connect"
+echo "==> Signing and uploading to App Store Connect"
 xcodebuild -exportArchive \
   -archivePath "$BUILD_DIR/Nexus.xcarchive" \
   -exportOptionsPlist "$ROOT/scripts/ExportOptions.plist" \
