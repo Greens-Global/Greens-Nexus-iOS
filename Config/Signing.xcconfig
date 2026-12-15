@@ -6,7 +6,7 @@
 
 // Neil Kadakia's team (owns the Greens Nexus app in App Store Connect).
 DEVELOPMENT_TEAM = 7Y84XUQ468
-PRODUCT_BUNDLE_IDENTIFIER = com.greensglobal.nexus.ios
+PRODUCT_BUNDLE_IDENTIFIER = com.greensglobal.nexus
 
 // Per-Mac overrides; the file is git-ignored and optional.
 #include? "Local.xcconfig"

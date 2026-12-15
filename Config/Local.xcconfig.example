@@ -3,4 +3,4 @@
 // real one is registered to the Apple account that owns the app.
 
 DEVELOPMENT_TEAM = YOUR_PERSONAL_TEAM_ID
-PRODUCT_BUNDLE_IDENTIFIER = com.greensglobal.nexus.ios.dev
+PRODUCT_BUNDLE_IDENTIFIER = com.greensglobal.nexus.dev

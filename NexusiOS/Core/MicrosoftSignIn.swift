@@ -10,17 +10,17 @@ import Security
 ///
 /// OAuth 2.0 authorization code + PKCE in the system's secure web sheet
 /// (no SDK). The redirect is MSAL's iOS format, so the one Entra change
-/// needed is the iOS platform entry for bundle id `com.greensglobal.nexus.ios`.
+/// needed is the iOS platform entry for bundle id `com.greensglobal.nexus`.
 enum EntraConfig {
     /// Flip to `true` once IT has added the iOS platform (bundle id
-    /// com.greensglobal.nexus.ios) to the Nexus app registration. Until then
+    /// com.greensglobal.nexus) to the Nexus app registration. Until then
     /// Microsoft refuses the redirect (AADSTS50011), so Sign in signs you in
     /// locally on sample data instead.
     static let iosRedirectRegistered = false
 
     static let tenantId = "40966012-b88e-45c8-941a-341f87b9dc60"
     static let clientId = "be6f1e37-83a8-4a29-8b46-96d20beb32f9"
-    static let redirectScheme = "msauth.com.greensglobal.nexus.ios"
+    static let redirectScheme = "msauth.com.greensglobal.nexus"
     static let redirectURI = "\(redirectScheme)://auth"
     /// `offline_access` adds a refresh token, so the app stays signed in.
     static let scopes = "openid profile email offline_access"
@@ -202,7 +202,7 @@ final class MicrosoftAuth {
     private static func explain(_ code: String, _ description: String?) -> String {
         let detail = description ?? ""
         if detail.contains("AADSTS50011") || detail.contains("redirect URI") {
-            return "Microsoft sign-in isn't set up for the iPhone app yet. IT needs to add the iOS platform (bundle id com.greensglobal.nexus.ios) to the Nexus app registration."
+            return "Microsoft sign-in isn't set up for the iPhone app yet. IT needs to add the iOS platform (bundle id com.greensglobal.nexus) to the Nexus app registration."
         }
         if code == "access_denied" { return "Sign-in was cancelled or isn't allowed for this account." }
         if code == "invalid_grant" { return "Your session ended. Please sign in again." }
