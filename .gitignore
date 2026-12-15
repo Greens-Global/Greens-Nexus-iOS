@@ -13,3 +13,6 @@ build/
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Per-Mac signing overrides (see Config/Local.xcconfig.example)
+Config/Local.xcconfig

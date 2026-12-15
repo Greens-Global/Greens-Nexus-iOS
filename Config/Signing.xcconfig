@@ -1,0 +1,12 @@
+// Signing settings shared by everyone (committed to Git).
+//
+// Release and TestFlight builds are signed with the Apple Developer account
+// that owns the app (Neil's team), through Xcode Cloud. Developers without
+// access to that team override these two values in Local.xcconfig.
+
+// Neil Kadakia's team (owns the Greens Nexus app in App Store Connect).
+DEVELOPMENT_TEAM = 7Y84XUQ468
+PRODUCT_BUNDLE_IDENTIFIER = com.greensglobal.nexus.ios
+
+// Per-Mac overrides; the file is git-ignored and optional.
+#include? "Local.xcconfig"

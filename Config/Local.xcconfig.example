@@ -1,0 +1,6 @@
+// Copy to Config/Local.xcconfig (git-ignored) to build on your own iPhone
+// with a free Personal Team. A separate bundle ID is needed because the
+// real one is registered to the Apple account that owns the app.
+
+DEVELOPMENT_TEAM = YOUR_PERSONAL_TEAM_ID
+PRODUCT_BUNDLE_IDENTIFIER = com.greensglobal.nexus.ios.dev
