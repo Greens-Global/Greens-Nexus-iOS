@@ -10,22 +10,25 @@ import Security
 ///
 /// OAuth 2.0 authorization code + PKCE in the system's secure web sheet
 /// (no SDK). The redirect is MSAL's iOS format, so the one Entra change
-/// needed is the iOS platform entry for bundle id `com.greensglobal.nexus`.
+/// needed is an iOS platform entry per bundle id (see `AppEnvironment`).
 enum EntraConfig {
-    /// Flip to `true` once IT has added the iOS platform (bundle id
-    /// com.greensglobal.nexus) to the Nexus app registration. Until then
-    /// Microsoft refuses the redirect (AADSTS50011), so Sign in signs you in
-    /// locally on sample data instead.
+    /// Flip to `true` once IT has added the iOS platform for each bundle id
+    /// (com.greensglobal.nexus, .beta, .dev) to the Nexus app registration.
+    /// Until then Microsoft refuses the redirect (AADSTS50011), so Sign in
+    /// signs you in locally on sample data instead.
     static let iosRedirectRegistered = false
 
     static let tenantId = "40966012-b88e-45c8-941a-341f87b9dc60"
     static let clientId = "be6f1e37-83a8-4a29-8b46-96d20beb32f9"
-    static let redirectScheme = "msauth.com.greensglobal.nexus"
+    /// MSAL's iOS format, `msauth.<bundle id>`, so each app (live, beta, dev)
+    /// has its own redirect.
+    static let redirectScheme = "msauth.\(AppEnvironment.current.bundleIdentifier)"
     static let redirectURI = "\(redirectScheme)://auth"
     /// `offline_access` adds a refresh token, so the app stays signed in.
     static let scopes = "openid profile email offline_access"
-    /// The Nexus API (production), as the website's API proxy calls it.
-    static let apiBaseURL = URL(string: "https://greens-nexus-api-ejfxdjcbevfxb2ht.westus2-01.azurewebsites.net")!
+    /// The Nexus API for this build: production for the live app, the dev
+    /// server for Beta and local builds.
+    static var apiBaseURL: URL { AppEnvironment.current.apiBaseURL }
 
     static var authorizeURL: URL { URL(string: "https://login.microsoftonline.com/\(tenantId)/oauth2/v2.0/authorize")! }
     static var tokenURL: URL { URL(string: "https://login.microsoftonline.com/\(tenantId)/oauth2/v2.0/token")! }

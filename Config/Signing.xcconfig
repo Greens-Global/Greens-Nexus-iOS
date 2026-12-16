@@ -8,5 +8,10 @@
 DEVELOPMENT_TEAM = MGJ8LV72F5
 PRODUCT_BUNDLE_IDENTIFIER = com.greensglobal.nexus
 
+// Name and icon on the home screen. The live app uses these; Beta builds
+// (scripts/testflight.sh beta) and Local.xcconfig override them.
+NEXUS_DISPLAY_NAME = Nexus
+NEXUS_APP_ICON = AppIcon
+
 // Per-Mac overrides; the file is git-ignored and optional.
 #include? "Local.xcconfig"
