@@ -102,10 +102,18 @@ final class MicrosoftAuth {
             .init(name: "prompt", value: "select_account"),
         ]
         do {
-            let callback = try await session.authenticate(using: components.url!,
+            let callback: URL
+            if #available(iOS 17.4, *) {
+                callback = try await session.authenticate(using: components.url!,
                                                           callback: .customScheme(EntraConfig.redirectScheme),
                                                           preferredBrowserSession: .shared,
                                                           additionalHeaderFields: [:])
+            } else {
+                // iOS 17.0–17.3: the older form of the same call.
+                callback = try await session.authenticate(using: components.url!,
+                                                          callbackURLScheme: EntraConfig.redirectScheme,
+                                                          preferredBrowserSession: .shared)
+            }
             let items = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
             func value(_ name: String) -> String? { items.first { $0.name == name }?.value }
             if let error = value("error") {

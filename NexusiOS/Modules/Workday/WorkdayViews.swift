@@ -60,7 +60,7 @@ struct WorkdayModuleView: View {
             .padding(.bottom, 24)
         }
         .background(Color.nx.bg)
-        .toolbarVisibility(.hidden, for: .navigationBar)
+        .toolbar(.hidden, for: .navigationBar)
         .refreshable { await refresh() }
         .sheet(item: Binding(get: { store.pendingGate }, set: { store.pendingGate = $0 })) { gate in
             TeamMessageSheet(gate: gate).environment(store)

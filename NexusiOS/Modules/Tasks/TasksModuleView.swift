@@ -126,7 +126,7 @@ struct TasksModuleView: View {
         }
         .safeAreaInset(edge: .top, spacing: 0) { header }
         .background(Color.nx.bg)
-        .toolbarVisibility(.hidden, for: .navigationBar)
+        .toolbar(.hidden, for: .navigationBar)
         .onChange(of: router.createRequest) { _, request in
             guard request == .tasks else { return }
             router.createRequest = nil

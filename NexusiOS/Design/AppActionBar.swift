@@ -58,7 +58,7 @@ struct ModuleActionCapsule: View {
             }
         }
         .padding(.horizontal, 6)
-        .glassEffect(.regular.interactive(), in: Capsule())
+        .nxGlass(in: Capsule())
     }
 }
 
@@ -95,7 +95,7 @@ struct ActionGlassButton: View {
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.tint(Color.nx.brand).interactive(), in: Circle())
+        .nxGlass(tint: Color.nx.brand, in: Circle())
         .accessibilityLabel("Action")
         .accessibilityHint("Search, or create a task or ticket")
     }
@@ -130,11 +130,11 @@ struct ActionSheet: View {
                 }
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search tickets, tasks and screens")
-            .searchFocused($searching)
+            .nxSearchFocused($searching)
             .navigationTitle("Action")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Close", role: .close) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Close", role: .nxClose) { dismiss() } }
             }
             .onAppear { searching = true }
         }

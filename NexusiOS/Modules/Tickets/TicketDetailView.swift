@@ -621,7 +621,7 @@ struct TicketActionSheet: View {
                     Button("Cancel", role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(action == .reopen ? "Reopen" : action == .confirm ? "Confirm" : "Resolve", role: .confirm, action: save)
+                    Button(action == .reopen ? "Reopen" : action == .confirm ? "Confirm" : "Resolve", role: .nxConfirm, action: save)
                         .disabled(!canSave)
                 }
             }

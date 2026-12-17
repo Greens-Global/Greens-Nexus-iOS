@@ -73,7 +73,7 @@ struct MoreView: View {
                 .padding(.bottom, 24)
             }
             .background(Color.nx.bg)
-            .toolbarVisibility(.hidden, for: .navigationBar)
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: MoreRoute.self) { route in
                 switch route {
                 case .team:

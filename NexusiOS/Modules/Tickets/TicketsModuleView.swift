@@ -48,7 +48,7 @@ struct TicketsModuleView: View {
     var body: some View {
         TicketListView(draft: $draft)
             .background(Color.nx.bg)
-            .toolbarVisibility(.hidden, for: .navigationBar)
+            .toolbar(.hidden, for: .navigationBar)
             .onChange(of: router.createRequest) { _, request in
                 guard request == .tickets else { return }
                 router.createRequest = nil

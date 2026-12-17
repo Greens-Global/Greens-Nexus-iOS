@@ -293,7 +293,7 @@ struct ProjectListView: View {
             .padding(.horizontal, NXSpace.gutter)
             .padding(.bottom, 16)
         }
-        .swipeActionsContainer()
+        .nxSwipeActionsContainer()
         .refreshable { await store.load() }
         .environment(\.taskSelection, selection)
         .safeAreaInset(edge: .bottom, spacing: 0) {

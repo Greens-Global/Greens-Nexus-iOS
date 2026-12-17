@@ -860,7 +860,7 @@ struct CreateTaskView: View {
                     Button("Cancel", role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Create", role: .confirm, action: save)
+                    Button("Create", role: .nxConfirm, action: save)
                         .disabled(!canSave)
                 }
             }

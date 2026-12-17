@@ -35,7 +35,7 @@ struct HomeView: View {
                 .padding(.bottom, 24)
             }
             .background(Color.nx.bg)
-            .toolbarVisibility(.hidden, for: .navigationBar)
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: HomeRoute.self) { route in
                 switch route {
                 case .needsYou: NeedsYouListView()

@@ -39,13 +39,13 @@ struct RootTabView: View {
     var body: some View {
         TabView(selection: $router.selectedModule) {
             ForEach(AppFeatures.visibleModules) { module in
-                Tab(value: module) {
-                    tabContent(module)
-                        // Room for the bar drawn over the content below.
-                        .toolbarVisibility(.hidden, for: .tabBar)
-                } label: {
-                    Label(module.title, image: router.selectedModule == module ? module.iconSelected : module.icon)
-                }
+                tabContent(module)
+                    // Room for the bar drawn over the content below.
+                    .toolbar(.hidden, for: .tabBar)
+                    .tabItem {
+                        Label(module.title, image: router.selectedModule == module ? module.iconSelected : module.icon)
+                    }
+                    .tag(module)
             }
         }
         .tint(Color.nx.brand)

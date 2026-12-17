@@ -262,7 +262,7 @@ struct TicketApprovalSheet: View {
                     Button("Cancel", role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(actionTitle, role: .confirm, action: save).disabled(!canSave)
+                    Button(actionTitle, role: .nxConfirm, action: save).disabled(!canSave)
                 }
             }
             .sheet(isPresented: $pickingApprover) {

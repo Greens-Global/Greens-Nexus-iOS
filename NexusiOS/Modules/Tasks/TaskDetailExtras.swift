@@ -150,7 +150,7 @@ struct DuplicateTaskSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Duplicate", role: .confirm, action: duplicate)
+                    Button("Duplicate", role: .nxConfirm, action: duplicate)
                         .disabled(busy || title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
@@ -283,7 +283,7 @@ struct SaveTemplateSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", role: .confirm, action: save)
+                    Button("Save", role: .nxConfirm, action: save)
                         .disabled(busy || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
@@ -357,7 +357,7 @@ struct EditTimeSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", role: .confirm) {
+                    Button("Save", role: .nxConfirm) {
                         saving = true
                         let patch = TimeEntryPatch(minutes: total == entry.minutes ? nil : total,
                                                    note: note == entry.note ? nil : note,
@@ -408,7 +408,7 @@ struct CommentEditSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", role: .confirm) {
+                    Button("Save", role: .nxConfirm) {
                         saving = true
                         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
                         Task {
