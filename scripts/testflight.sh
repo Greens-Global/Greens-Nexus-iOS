@@ -2,8 +2,8 @@
 # Archive Nexus with Neil's team and upload it to TestFlight, signing through
 # the App Store Connect API key (no Apple ID sign-in needed).
 #
-#   scripts/testflight.sh live   -> "Nexus"      com.greensglobal.nexus       (production server)
-#   scripts/testflight.sh beta   -> "Nexus Beta" com.greensglobal.nexus.beta  (dev server)
+#   scripts/testflight.sh live   -> "Nexus"      com.greensglobal.nexus       (production server)  from branch main
+#   scripts/testflight.sh beta   -> "Nexus Beta" com.greensglobal.nexus.beta  (dev server)         from branch beta
 #
 # Each needs its own app record in App Store Connect. The server is picked
 # in the app from the bundle id (NexusiOS/Core/AppEnvironment.swift).
@@ -18,12 +18,36 @@ ISSUER_ID="${ASC_ISSUER_ID:-5fea565c-029d-42bd-ac9b-3f287f2b5456}"
 KEY_PATH="${ASC_KEY_PATH:-$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8}"
 TEAM_ID="MGJ8LV72F5"
 case "${1:-}" in
-  live) BUNDLE_ID="com.greensglobal.nexus";      DISPLAY_NAME="Nexus";      APP_ICON="AppIcon" ;;
-  beta) BUNDLE_ID="com.greensglobal.nexus.beta"; DISPLAY_NAME="Nexus Beta"; APP_ICON="AppIcon-Beta" ;;
+  live) BUNDLE_ID="com.greensglobal.nexus";      DISPLAY_NAME="Nexus";      APP_ICON="AppIcon";      BRANCH="main" ;;
+  beta) BUNDLE_ID="com.greensglobal.nexus.beta"; DISPLAY_NAME="Nexus Beta"; APP_ICON="AppIcon-Beta"; BRANCH="beta" ;;
   *) echo "Usage: scripts/testflight.sh live|beta"; exit 2 ;;
 esac
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+# Safety checks: what goes to TestFlight must be exactly what is on the
+# matching branch on GitHub (live <- main, beta <- beta). Set
+# NEXUS_SKIP_BRANCH_CHECK=1 to bypass in an emergency.
+if [[ "${NEXUS_SKIP_BRANCH_CHECK:-}" != "1" ]]; then
+  CURRENT="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD)"
+  if [[ "$CURRENT" != "$BRANCH" ]]; then
+    echo "Stopped: '$1' uploads only from the '$BRANCH' branch (you are on '$CURRENT')."
+    echo "  git checkout $BRANCH && git pull && git merge <branch> && git push"
+    exit 1
+  fi
+  if [[ -n "$(git -C "$ROOT" status --porcelain)" ]]; then
+    echo "Stopped: '$BRANCH' has uncommitted changes. Commit or stash them first:"
+    git -C "$ROOT" status --short
+    exit 1
+  fi
+  git -C "$ROOT" fetch --quiet origin "$BRANCH"
+  if [[ "$(git -C "$ROOT" rev-parse HEAD)" != "$(git -C "$ROOT" rev-parse "origin/$BRANCH")" ]]; then
+    echo "Stopped: local '$BRANCH' differs from GitHub (origin/$BRANCH)."
+    echo "  Push your commits (git push) or pull the latest (git pull) first."
+    exit 1
+  fi
+  echo "==> Branch check passed: '$BRANCH' is clean and matches GitHub."
+fi
 BUILD_DIR="$ROOT/build/testflight-$1"
 # A new, always-increasing build number for every upload (TestFlight requires it).
 BUILD_NUMBER="$(date -u +%Y%m%d%H%M)"
