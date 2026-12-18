@@ -207,7 +207,8 @@ struct ClockPunchRequest: Encodable {
     var note: String = ""
     /// UTC stamp of the button press, so a slow location fix doesn't shift the punch.
     var clickedAt: String
-    var pairNonce: String = UUID().uuidString.lowercased()
+    /// Only for pairing a shared office PC to a person; the phone sends it empty.
+    var pairNonce: String = ""
     var locationOff: Bool = false
 
     enum CodingKeys: String, CodingKey {
