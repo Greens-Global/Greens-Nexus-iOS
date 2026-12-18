@@ -10,7 +10,10 @@ struct NexusAPIError: LocalizedError {
     let payload: Data
 
     var errorDescription: String? {
-        detail.isEmpty ? "The server answered \(status)." : detail
+        if !detail.isEmpty { return detail }
+        // Azure's own 502/503/504 come with no body: the server is restarting.
+        if (502...504).contains(status) { return "Nexus is busy right now. Please try again in a minute." }
+        return "The server answered \(status)."
     }
 
     var isConflict: Bool { status == 409 }
@@ -97,13 +100,33 @@ struct NexusAPIClient: Sendable {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpBody = try JSONEncoder().encode(body)
         }
-        let (data, response) = try await session.data(for: request)
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-        guard (200..<300).contains(status) else {
-            throw NexusAPIError(status: status, payload: data)
+        // Reads ride out a server restart or warm-up the way the web's api.js
+        // does: 5xx answers and dropped connections get 4 attempts, 1s/2s/4s
+        // apart. Writes get one attempt, since they may have gone through.
+        let retries = method == "GET" || method == "HEAD"
+        var attempt = 0
+        while true {
+            do {
+                let (data, response) = try await session.data(for: request)
+                let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+                guard (200..<300).contains(status) else {
+                    throw NexusAPIError(status: status, payload: data)
+                }
+                // 204 and empty bodies decode as JSON null.
+                return data.isEmpty ? Data("null".utf8) : data
+            } catch {
+                guard retries, attempt < 3, Self.isTransient(error) else { throw error }
+                try await Task.sleep(for: .seconds(1 << attempt))
+                attempt += 1
+            }
         }
-        // 204 and empty bodies decode as JSON null.
-        return data.isEmpty ? Data("null".utf8) : data
+    }
+
+    /// A server error or a dropped connection, which is worth another try.
+    private static func isTransient(_ error: Error) -> Bool {
+        if let api = error as? NexusAPIError { return api.status >= 500 }
+        guard let url = error as? URLError else { return false }
+        return [.timedOut, .networkConnectionLost, .cannotConnectToHost, .notConnectedToInternet].contains(url.code)
     }
 }
 
